@@ -1,0 +1,22 @@
+services:
+  m365-proxy:
+    build: .
+    image: m365-copilot-proxy
+    container_name: m365-proxy
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4143
+    ports:
+      - "127.0.0.1:4143:4143"
+    volumes:
+      # Holds secrets.json, msal-cache.json, agent-id.json, debug.log, …
+      # Defaults to ./config; set M365_CONFIG_DIR=~/.config/opencode-m365 to reuse the host's.
+      - type: bind
+        source: ${M365_CONFIG_DIR:-./config}
+        target: /root/.config/opencode-m365
+    networks:
+      - ai-net
+networks:
+  ai-net:
+    external: true      

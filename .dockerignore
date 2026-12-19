@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/.output
+**/.nitro
+.git
+config
+secrets.json
+msal-cache.json
+token.txt
+.env
+scripts/*-out/
+scripts/bench/out/

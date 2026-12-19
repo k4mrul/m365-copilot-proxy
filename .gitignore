@@ -5,6 +5,9 @@ dist
 token.txt
 msal-cache.json
 secrets.json
+config/secrets.json
+# docker-compose bind-mounted config dir (credentials, token cache, logs)
+config/
 *.har
 .env
 result
